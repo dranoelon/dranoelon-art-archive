@@ -1,0 +1,87 @@
+
+/* DRANOELON ART ARCHIVE */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0b0b0b;
+    color: #eeeeee;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 35px 8%;
+    border-bottom: 1px solid #292929;
+}
+
+header h1 {
+    font-size: 30px;
+    letter-spacing: 2px;
+}
+
+header p {
+    color: #999;
+    margin-top: 8px;
+}
+
+main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 60px 8%;
+}
+
+.intro {
+    margin-bottom: 55px;
+}
+
+.intro h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.intro p {
+    color: #aaa;
+    line-height: 1.7;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 28px;
+}
+
+.artwork {
+    background: #171717;
+    border: 1px solid #292929;
+    overflow: hidden;
+}
+
+.artwork img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.artwork-info {
+    padding: 18px;
+}
+
+.artwork-info h3 {
+    margin-bottom: 8px;
+}
+
+.artwork-info p {
+    color: #999;
+    font-size: 13px;
+}
+
+footer {
+    padding: 35px 8%;
+    text-align: center;
+    border-top: 1px solid #292929;
+    color: #777;
+}
