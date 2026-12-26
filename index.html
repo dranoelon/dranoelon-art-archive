@@ -8,38 +8,54 @@
 
     <title>Dranoelon Art Archive</title>
 
-    <meta name="description" content="Official digital art archive of Dranoelon.">
+    <meta name="description" content="Official independent digital art archive of Dranoelon.">
+
+    <meta name="theme-color" content="#0b0b0b">
 
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
+    <!-- HEADER -->
+
     <header>
 
         <div class="header-top">
-            <div>
+
+            <div class="brand">
                 <h1>DRANOELON</h1>
                 <p data-i18n="subtitle">ART ARCHIVE</p>
             </div>
 
             <div class="language-selector">
-                <button type="button" data-language="en">EN</button>
+                <button type="button" data-language="en" aria-pressed="true">EN</button>
                 <span>/</span>
-                <button type="button" data-language="es">ES</button>
+                <button type="button" data-language="es" aria-pressed="false">ES</button>
             </div>
+
         </div>
 
         <nav>
+            <a href="#home" data-i18n="home">Home</a>
             <a href="#gallery" data-i18n="gallery">Gallery</a>
             <a href="#archive" data-i18n="archive">Archive</a>
         </nav>
 
     </header>
 
+
+    <!-- MAIN CONTENT -->
+
     <main>
 
-        <section class="intro">
+        <!-- INTRODUCTION -->
+
+        <section id="home" class="intro">
+
+            <p class="section-label" data-i18n="introLabel">
+                INDEPENDENT ART COLLECTION
+            </p>
 
             <h2 data-i18n="welcome">
                 Welcome to my art archive.
@@ -53,50 +69,194 @@
 
         </section>
 
-        <section id="gallery">
 
-            <h2 data-i18n="gallery">Gallery</h2>
+        <!-- GALLERY CATEGORIES -->
 
-            <p data-i18n="galleryDescription">
-                Explore the collection of artworks.
-            </p>
+        <section id="gallery" class="gallery-section">
 
-            <div class="gallery">
+            <div class="section-heading">
 
-                <article class="artwork">
+                <div>
+                    <p class="section-label" data-i18n="collectionLabel">
+                        EXPLORE THE COLLECTION
+                    </p>
 
-                    <div class="artwork-info">
+                    <h2 data-i18n="gallery">
+                        Gallery
+                    </h2>
+                </div>
 
-                        <h3 data-i18n="comingSoon">
-                            Coming Soon
+                <p data-i18n="galleryDescription">
+                    Explore the different collections of artworks.
+                </p>
+
+            </div>
+
+
+            <div class="category-grid">
+
+                <!-- ORIGINAL CHARACTERS -->
+
+                <a href="categories/original-characters.html" class="category-card">
+
+                    <div class="category-image original-characters-image">
+                        <span>01</span>
+                    </div>
+
+                    <div class="category-info">
+
+                        <h3 data-i18n="originalCharacters">
+                            Original Characters
                         </h3>
 
-                        <p data-i18n="artworkDescription">
-                            Artwork collection in progress.
+                        <p data-i18n="originalCharactersDescription">
+                            Characters and original creations.
                         </p>
 
                     </div>
 
-                </article>
+                </a>
+
+
+                <!-- ILLUSTRATIONS -->
+
+                <a href="categories/illustrations.html" class="category-card">
+
+                    <div class="category-image illustrations-image">
+                        <span>02</span>
+                    </div>
+
+                    <div class="category-info">
+
+                        <h3 data-i18n="illustrations">
+                            Illustrations
+                        </h3>
+
+                        <p data-i18n="illustrationsDescription">
+                            Independent drawings and illustrations.
+                        </p>
+
+                    </div>
+
+                </a>
+
+
+                <!-- FANARTS -->
+
+                <a href="categories/fanarts.html" class="category-card">
+
+                    <div class="category-image fanarts-image">
+                        <span>03</span>
+                    </div>
+
+                    <div class="category-info">
+
+                        <h3 data-i18n="fanarts">
+                            Fanarts
+                        </h3>
+
+                        <p data-i18n="fanartsDescription">
+                            Artwork inspired by other creations.
+                        </p>
+
+                    </div>
+
+                </a>
+
+
+                <!-- COMICS -->
+
+                <a href="categories/comics.html" class="category-card">
+
+                    <div class="category-image comics-image">
+                        <span>04</span>
+                    </div>
+
+                    <div class="category-info">
+
+                        <h3 data-i18n="comics">
+                            Comics
+                        </h3>
+
+                        <p data-i18n="comicsDescription">
+                            Stories, comic pages and projects.
+                        </p>
+
+                    </div>
+
+                </a>
+
+
+                <!-- DESIGNS AND CONCEPTS -->
+
+                <a href="categories/designs.html" class="category-card">
+
+                    <div class="category-image designs-image">
+                        <span>05</span>
+                    </div>
+
+                    <div class="category-info">
+
+                        <h3 data-i18n="designs">
+                            Designs and Concepts
+                        </h3>
+
+                        <p data-i18n="designsDescription">
+                            Character designs, ideas and concepts.
+                        </p>
+
+                    </div>
+
+                </a>
+
+
+                <!-- OTHER WORKS -->
+
+                <a href="categories/other.html" class="category-card">
+
+                    <div class="category-image other-image">
+                        <span>06</span>
+                    </div>
+
+                    <div class="category-info">
+
+                        <h3 data-i18n="otherWorks">
+                            Other Works
+                        </h3>
+
+                        <p data-i18n="otherWorksDescription">
+                            Other artistic creations and experiments.
+                        </p>
+
+                    </div>
+
+                </a>
 
             </div>
 
         </section>
 
-        <section id="archive">
+
+        <!-- CHRONOLOGICAL ARCHIVE -->
+
+        <section id="archive" class="archive-section">
+
+            <p class="section-label" data-i18n="archiveLabel">
+                ARTWORK HISTORY
+            </p>
 
             <h2 data-i18n="archiveTitle">
                 Chronological Archive
             </h2>
 
             <p data-i18n="archiveDescription">
-                Browse artworks by their publication dates.
+                Discover artworks organized by their original creation or publication dates.
             </p>
 
             <div class="archive-list">
 
                 <p data-i18n="archiveMessage">
-                    The archive will be updated with new entries.
+                    The chronological archive will be updated with new entries.
                 </p>
 
             </div>
@@ -104,6 +264,9 @@
         </section>
 
     </main>
+
+
+    <!-- FOOTER -->
 
     <footer>
 
@@ -115,7 +278,11 @@
 
     </footer>
 
+
+    <!-- SCRIPTS -->
+
     <script src="js/language.js" defer></script>
 
 </body>
+
 </html>
