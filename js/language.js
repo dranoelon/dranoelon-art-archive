@@ -3,89 +3,132 @@ const translations = {
     en: {
         title: "Dranoelon Art Archive",
         subtitle: "ART ARCHIVE",
+
+        home: "Home",
         gallery: "Gallery",
         archive: "Archive",
+
+        introLabel: "INDEPENDENT ART COLLECTION",
         welcome: "Welcome to my art archive.",
         introduction: "An independent collection of drawings, illustrations, original characters and comics created by Dranoelon.",
-        galleryDescription: "Explore the collection of artworks.",
-        comingSoon: "Coming Soon",
-        artworkDescription: "Artwork collection in progress.",
+
+        collectionLabel: "EXPLORE THE COLLECTION",
+        galleryDescription: "Explore the different collections of artworks.",
+
+        originalCharacters: "Original Characters",
+        originalCharactersDescription: "Characters and original creations.",
+
+        illustrations: "Illustrations",
+        illustrationsDescription: "Independent drawings and illustrations.",
+
+        fanarts: "Fanarts",
+        fanartsDescription: "Artwork inspired by other creations.",
+
+        comics: "Comics",
+        comicsDescription: "Stories, comic pages and projects.",
+
+        designs: "Designs and Concepts",
+        designsDescription: "Character designs, ideas and concepts.",
+
+        otherWorks: "Other Works",
+        otherWorksDescription: "Other artistic creations and experiments.",
+
+        archiveLabel: "ARTWORK HISTORY",
         archiveTitle: "Chronological Archive",
-        archiveDescription: "Browse artworks by their publication dates.",
-        archiveMessage: "The archive will be updated with new entries.",
+        archiveDescription: "Discover artworks organized by their original creation or publication dates.",
+        archiveMessage: "The chronological archive will be updated with new entries.",
+
         footer: "Independent artistic archive"
     },
 
     es: {
         title: "Archivo Artístico Dranoelon",
         subtitle: "ARCHIVO ARTÍSTICO",
+
+        home: "Inicio",
         gallery: "Galería",
         archive: "Archivo",
+
+        introLabel: "COLECCIÓN ARTÍSTICA INDEPENDIENTE",
         welcome: "Bienvenido a mi archivo artístico.",
         introduction: "Una colección independiente de dibujos, ilustraciones, personajes originales y cómics creados por Dranoelon.",
-        galleryDescription: "Explora la colección de obras.",
-        comingSoon: "Próximamente",
-        artworkDescription: "Colección de obras en preparación.",
+
+        collectionLabel: "EXPLORA LA COLECCIÓN",
+        galleryDescription: "Explora las diferentes colecciones de obras.",
+
+        originalCharacters: "Personajes originales",
+        originalCharactersDescription: "Personajes y creaciones originales.",
+
+        illustrations: "Ilustraciones",
+        illustrationsDescription: "Dibujos e ilustraciones independientes.",
+
+        fanarts: "Fanarts",
+        fanartsDescription: "Obras inspiradas en otras creaciones.",
+
+        comics: "Cómics",
+        comicsDescription: "Historias, páginas de cómic y proyectos.",
+
+        designs: "Diseños y conceptos",
+        designsDescription: "Diseños de personajes, ideas y conceptos.",
+
+        otherWorks: "Otros trabajos",
+        otherWorksDescription: "Otras creaciones y experimentos artísticos.",
+
+        archiveLabel: "HISTORIAL DE OBRAS",
         archiveTitle: "Archivo cronológico",
-        archiveDescription: "Explora las obras según sus fechas de publicación.",
-        archiveMessage: "El archivo se actualizará con nuevas publicaciones.",
+        archiveDescription: "Descubre obras organizadas por sus fechas originales de creación o publicación.",
+        archiveMessage: "El archivo cronológico se actualizará con nuevas entradas.",
+
         footer: "Archivo artístico independiente"
     }
 };
 
-const languageButtons = document.querySelectorAll("[data-language]");
-
-function changeLanguage(language) {
-    const selectedLanguage = translations[language] ? language : "en";
+function setLanguage(language) {
+    const selectedLanguage = translations[language]
+        ? language
+        : "en";
 
     document.documentElement.lang = selectedLanguage;
+
     document.title = translations[selectedLanguage].title;
 
     document.querySelectorAll("[data-i18n]").forEach(element => {
         const key = element.dataset.i18n;
+        const translatedText = translations[selectedLanguage][key];
 
-        if (translations[selectedLanguage][key]) {
-            element.textContent = translations[selectedLanguage][key];
+        if (translatedText) {
+            element.textContent = translatedText;
         }
     });
 
-    languageButtons.forEach(button => {
-        const active = button.dataset.language === selectedLanguage;
+    document.querySelectorAll("[data-language]").forEach(button => {
+        const isActive = button.dataset.language === selectedLanguage;
 
-        button.classList.toggle("active", active);
-        button.setAttribute("aria-pressed", String(active));
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
     });
 
-    try {
-        localStorage.setItem("dranoelon-language", selectedLanguage);
-    } catch (error) {
-        console.warn("Language preference could not be saved.");
-    }
+    localStorage.setItem("dranoelon-language", selectedLanguage);
 }
 
-// Detect the browser language
-let browserLanguage = navigator.language || "en";
-browserLanguage = browserLanguage.toLowerCase();
-
-let initialLanguage = browserLanguage.startsWith("es") ? "es" : "en";
-
-// Remember the visitor's manual preference
-try {
+function initializeLanguage() {
     const savedLanguage = localStorage.getItem("dranoelon-language");
 
-    if (translations[savedLanguage]) {
-        initialLanguage = savedLanguage;
-    }
-} catch (error) {
-    console.warn("Saved language could not be read.");
+    const browserLanguage = navigator.language
+        .toLowerCase()
+        .startsWith("es")
+        ? "es"
+        : "en";
+
+    const initialLanguage = savedLanguage || browserLanguage;
+
+    document.querySelectorAll("[data-language]").forEach(button => {
+        button.addEventListener("click", () => {
+            setLanguage(button.dataset.language);
+        });
+    });
+
+    setLanguage(initialLanguage);
 }
 
-// Language selector buttons
-languageButtons.forEach(button => {
-    button.addEventListener("click", () => {
-        changeLanguage(button.dataset.language);
-    });
-});
-
-// Apply the initial language
-changeLanguage(initialLanguage);
+document.addEventListener("DOMContentLoaded", initializeLanguage);
