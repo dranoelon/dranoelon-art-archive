@@ -1,7 +1,14 @@
 
+/* =========================================
+   DRANOELON ART ARCHIVE
+   INTERFACE LANGUAGE SYSTEM
+========================================= */
+
 const translations = {
+
     en: {
         title: "Dranoelon Art Archive",
+
         subtitle: "ART ARCHIVE",
 
         home: "Home",
@@ -43,6 +50,7 @@ const translations = {
 
     es: {
         title: "Archivo Artístico Dranoelon",
+
         subtitle: "ARCHIVO ARTÍSTICO",
 
         home: "Inicio",
@@ -81,37 +89,104 @@ const translations = {
 
         footer: "Archivo artístico independiente"
     }
+
 };
 
+
+/* =========================================
+   APPLY LANGUAGE
+========================================= */
+
 function setLanguage(language) {
+
     const selectedLanguage = translations[language]
         ? language
         : "en";
 
+    const dictionary = translations[selectedLanguage];
+
+    // Change document language
     document.documentElement.lang = selectedLanguage;
 
-    document.title = translations[selectedLanguage].title;
+    // Translate browser tab title
+    document.title = dictionary.title;
 
+    // Translate interface elements
     document.querySelectorAll("[data-i18n]").forEach(element => {
-        const key = element.dataset.i18n;
-        const translatedText = translations[selectedLanguage][key];
 
-        if (translatedText) {
-            element.textContent = translatedText;
+        const key = element.dataset.i18n;
+
+        if (Object.prototype.hasOwnProperty.call(dictionary, key)) {
+
+            element.textContent = dictionary[key];
+
+        } else {
+
+            console.warn(
+                `Missing translation: "${key}" (${selectedLanguage})`
+            );
+
         }
+
     });
 
+    // Update language buttons
     document.querySelectorAll("[data-language]").forEach(button => {
+
         const isActive = button.dataset.language === selectedLanguage;
 
         button.classList.toggle("active", isActive);
+
         button.setAttribute("aria-pressed", String(isActive));
+
     });
 
+    // Remember selected language
     localStorage.setItem("dranoelon-language", selectedLanguage);
+
 }
 
+
+/* =========================================
+   CHECK TRANSLATION COMPLETENESS
+========================================= */
+
+function checkTranslations() {
+
+    const englishKeys = Object.keys(translations.en);
+    const spanishKeys = Object.keys(translations.es);
+
+    englishKeys.forEach(key => {
+
+        if (!Object.prototype.hasOwnProperty.call(translations.es, key)) {
+
+            console.warn(`Missing Spanish translation: ${key}`);
+
+        }
+
+    });
+
+    spanishKeys.forEach(key => {
+
+        if (!Object.prototype.hasOwnProperty.call(translations.en, key)) {
+
+            console.warn(`Missing English translation: ${key}`);
+
+        }
+
+    });
+
+}
+
+
+/* =========================================
+   INITIALIZE LANGUAGE SYSTEM
+========================================= */
+
 function initializeLanguage() {
+
+    checkTranslations();
+
     const savedLanguage = localStorage.getItem("dranoelon-language");
 
     const browserLanguage = navigator.language
@@ -122,13 +197,22 @@ function initializeLanguage() {
 
     const initialLanguage = savedLanguage || browserLanguage;
 
+    // Connect language buttons
     document.querySelectorAll("[data-language]").forEach(button => {
+
         button.addEventListener("click", () => {
+
             setLanguage(button.dataset.language);
+
         });
+
     });
 
+    // Apply initial language
     setLanguage(initialLanguage);
+
 }
 
+
+// Start when the page is ready
 document.addEventListener("DOMContentLoaded", initializeLanguage);
