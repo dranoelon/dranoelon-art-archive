@@ -45,8 +45,13 @@ const translations = {
         archiveDescription: "Discover artworks organized by their original creation or publication dates.",
         archiveMessage: "The chronological archive will be updated with new entries.",
 
-        footer: "Independent artistic archive"
+        footer: "Independent artistic archive",
+
+        categoryLabel: "ART COLLECTION",
+        backToGallery: "← Back to Gallery",
+        emptyCategoryMessage: "This collection is being prepared. New artworks will appear here."
     },
+
 
     es: {
         title: "Archivo Artístico Dranoelon",
@@ -87,7 +92,11 @@ const translations = {
         archiveDescription: "Descubre obras organizadas por sus fechas originales de creación o publicación.",
         archiveMessage: "El archivo cronológico se actualizará con nuevas entradas.",
 
-        footer: "Archivo artístico independiente"
+        footer: "Archivo artístico independiente",
+
+        categoryLabel: "COLECCIÓN ARTÍSTICA",
+        backToGallery: "← Volver a la galería",
+        emptyCategoryMessage: "Esta colección está en preparación. Aquí aparecerán nuevas obras."
     }
 
 };
@@ -105,11 +114,7 @@ function setLanguage(language) {
 
     const dictionary = translations[selectedLanguage];
 
-    // Change document language
     document.documentElement.lang = selectedLanguage;
-
-    // Translate browser tab title
-    document.title = dictionary.title;
 
     // Translate interface elements
     document.querySelectorAll("[data-i18n]").forEach(element => {
@@ -130,6 +135,20 @@ function setLanguage(language) {
 
     });
 
+    // Translate browser tab title
+    const pageTitle = document.querySelector("[data-page-title]");
+
+    if (pageTitle) {
+
+        document.title =
+            pageTitle.textContent + " | " + dictionary.title;
+
+    } else {
+
+        document.title = dictionary.title;
+
+    }
+
     // Update language buttons
     document.querySelectorAll("[data-language]").forEach(button => {
 
@@ -148,7 +167,7 @@ function setLanguage(language) {
 
 
 /* =========================================
-   CHECK TRANSLATION COMPLETENESS
+   CHECK TRANSLATIONS
 ========================================= */
 
 function checkTranslations() {
@@ -159,9 +178,7 @@ function checkTranslations() {
     englishKeys.forEach(key => {
 
         if (!Object.prototype.hasOwnProperty.call(translations.es, key)) {
-
             console.warn(`Missing Spanish translation: ${key}`);
-
         }
 
     });
@@ -169,9 +186,7 @@ function checkTranslations() {
     spanishKeys.forEach(key => {
 
         if (!Object.prototype.hasOwnProperty.call(translations.en, key)) {
-
             console.warn(`Missing English translation: ${key}`);
-
         }
 
     });
@@ -197,7 +212,6 @@ function initializeLanguage() {
 
     const initialLanguage = savedLanguage || browserLanguage;
 
-    // Connect language buttons
     document.querySelectorAll("[data-language]").forEach(button => {
 
         button.addEventListener("click", () => {
@@ -208,11 +222,9 @@ function initializeLanguage() {
 
     });
 
-    // Apply initial language
     setLanguage(initialLanguage);
 
 }
 
 
-// Start when the page is ready
 document.addEventListener("DOMContentLoaded", initializeLanguage);
