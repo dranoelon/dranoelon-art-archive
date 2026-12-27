@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,44 +14,56 @@
 
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/category.css">
-
-    <script src="../js/language.js" defer></script>
 </head>
 
 <body>
 
     <!-- HEADER -->
+
     <header>
-        <div class="logo">
-            <h1>DRANOELON</h1>
-            <p>ART ARCHIVE</p>
+
+        <div class="header-top">
+
+            <div class="brand">
+                <h1>DRANOELON</h1>
+                <p data-i18n="subtitle">ART ARCHIVE</p>
+            </div>
+
+            <div class="language-selector">
+                <button type="button" data-language="en" aria-pressed="true">EN</button>
+                <span>/</span>
+                <button type="button" data-language="es" aria-pressed="false">ES</button>
+            </div>
+
         </div>
 
-        <div class="language-selector">
-            <button data-language="en">EN</button>
-            <button data-language="es">ES</button>
-        </div>
+        <nav>
+            <a href="../index.html#home" data-i18n="home">Home</a>
+            <a href="../index.html#gallery" data-i18n="gallery">Gallery</a>
+            <a href="../index.html#archive" data-i18n="archive">Archive</a>
+        </nav>
+
     </header>
 
-    <!-- NAVIGATION -->
-    <nav>
-        <a href="../index.html#home" data-i18n="home">Home</a>
-        <a href="../index.html#gallery" data-i18n="gallery">Gallery</a>
-        <a href="../index.html#archive" data-i18n="archive">Archive</a>
-    </nav>
 
     <!-- CATEGORY CONTENT -->
+
     <main class="category-page">
 
-        <a href="../index.html#gallery" class="category-back" data-i18n="backToGallery">
+        <a href="../index.html#gallery"
+           class="category-back"
+           data-i18n="backToGallery">
+
             ← Back to Gallery
+
         </a>
+
 
         <section class="category-heading">
 
-            <span class="section-label" data-i18n="categoryLabel">
-                ART CATEGORY
-            </span>
+            <p class="section-label" data-i18n="categoryLabel">
+                ART COLLECTION
+            </p>
 
             <h2 data-i18n="otherWorks" data-page-title>
                 Other Works
@@ -62,6 +75,9 @@
 
         </section>
 
+
+        <!-- ARTWORK COLLECTION -->
+
         <section class="artwork-collection">
 
             <div class="empty-collection">
@@ -69,7 +85,8 @@
                 <div class="empty-icon">✦</div>
 
                 <p data-i18n="emptyCategoryMessage">
-                    No artworks have been added to this category yet.
+                    This collection is being prepared.
+                    New artworks will appear here.
                 </p>
 
             </div>
@@ -78,11 +95,24 @@
 
     </main>
 
+
     <!-- FOOTER -->
+
     <footer>
+
         <p>© Dranoelon - Art Archive</p>
-        <p data-i18n="footer">An independent archive of artistic creations.</p>
+
+        <p data-i18n="footer">
+            Independent artistic archive
+        </p>
+
     </footer>
 
+
+    <!-- SCRIPTS -->
+
+    <script src="../js/language.js" defer></script>
+
 </body>
+
 </html>
