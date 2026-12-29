@@ -1,0 +1,81 @@
+/* =========================================
+   DRANOELON ART ARCHIVE
+   SEARCH, FILTERS AND ARTWORK CARDS
+   Additive layer — preserves the original design
+========================================= */
+
+.artwork-explorer {
+    margin-top: 55px;
+    padding: 30px;
+    background: #111116;
+    border: 1px solid #2b2833;
+    border-radius: 10px;
+}
+
+.explorer-heading { margin-bottom: 25px; }
+.explorer-heading h3 { color: #fff; font-size: 23px; margin-bottom: 7px; }
+.explorer-heading > p:last-child { color: #9999a5; font-size: 14px; max-width: 650px; }
+
+.explorer-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: end;
+}
+
+.filter-field { min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+.filter-field label { color: #c8c2d4; font-size: 12px; font-weight: bold; letter-spacing: .5px; }
+.filter-field input, .filter-field select {
+    width: 100%; min-height: 43px; padding: 10px 12px;
+    color: #eeeeF2; background: #191820; border: 1px solid #393342;
+    border-radius: 5px; font: inherit; font-size: 13px; outline: none;
+}
+.filter-field input:focus, .filter-field select:focus { border-color: #a78bfa; box-shadow: 0 0 0 2px rgba(167,139,250,.12); }
+.filter-field select:disabled { opacity: .55; cursor: not-allowed; }
+.filter-field option { color: #eee; background: #191820; }
+.search-field { grid-column: 1 / -1; }
+.filter-actions { display: flex; align-items: end; }
+.clear-filters {
+    min-height: 43px; padding: 9px 16px; color: #d8c9ff; background: transparent;
+    border: 1px solid #7656a8; border-radius: 5px; cursor: pointer;
+    font: inherit; font-size: 13px; transition: background .2s, color .2s;
+}
+.clear-filters:hover { color: #fff; background: #302343; }
+
+.explorer-status { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 24px 0 18px; padding-top: 17px; border-top: 1px solid #29252f; }
+.results-count { color: #e8e2f2; font-size: 13px; }
+.results-count strong { color: #c4a5ff; font-size: 16px; }
+.filter-help { color: #85818f; font-size: 12px; }
+
+.artwork-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.artwork-card { min-width: 0; overflow: hidden; background: #17161d; border: 1px solid #302b39; border-radius: 8px; transition: transform .2s, border-color .2s; }
+.artwork-card:hover { transform: translateY(-3px); border-color: #8063ad; }
+.artwork-card-media { width: 100%; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; overflow: hidden; background: linear-gradient(135deg, #292238, #15141b); color: #b98aff; font-size: 40px; }
+.artwork-card-media img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.artwork-card-content { padding: 17px; }
+.artwork-card-content h3 { color: #f1edf7; font-size: 16px; line-height: 1.4; margin-bottom: 8px; overflow-wrap: anywhere; }
+.artwork-description { color: #a6a2ae; font-size: 13px; margin-bottom: 12px; }
+.artwork-metadata { display: grid; gap: 4px; margin-top: 10px; }
+.artwork-meta { color: #9d98a7; font-size: 11px; overflow-wrap: anywhere; }
+.artwork-meta strong { color: #c5b5e4; font-weight: 600; }
+.artwork-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.artwork-tag { padding: 4px 8px; color: #cbb8f0; background: #292238; border: 1px solid #45365e; border-radius: 20px; font-size: 10px; cursor: pointer; }
+.artwork-tag:hover { color: #fff; border-color: #a78bfa; background: #382c4c; }
+.explorer-empty { margin-top: 10px; }
+.explorer-empty[hidden] { display: none; }
+.category-explorer { margin-top: 0; padding: 0; background: transparent; border: 0; }
+.category-explorer .explorer-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+@media (max-width: 900px) {
+    .artwork-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .explorer-controls, .category-explorer .explorer-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 550px) {
+    .artwork-explorer { padding: 20px 15px; margin-top: 38px; }
+    .explorer-heading h3 { font-size: 20px; }
+    .explorer-controls, .category-explorer .explorer-controls { grid-template-columns: 1fr; gap: 13px; }
+    .search-field { grid-column: auto; }
+    .artwork-grid { grid-template-columns: 1fr; gap: 15px; }
+    .explorer-status { flex-direction: column; gap: 4px; }
+    .clear-filters { width: 100%; }
+}

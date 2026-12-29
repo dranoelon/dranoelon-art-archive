@@ -14,6 +14,7 @@
 
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/category.css">
+    <link rel="stylesheet" href="../css/gallery-system.css">
 </head>
 
 <body>
@@ -80,16 +81,66 @@
 
         <section class="artwork-collection">
 
-            <div class="empty-collection">
+            <section class="artwork-explorer category-explorer" data-artwork-explorer data-category="original-characters">
 
-                <div class="empty-icon">✦</div>
+                <div class="explorer-controls">
+                    <div class="filter-field search-field">
+                        <label for="artwork-search" data-i18n="searchLabel">Search</label>
+                        <input id="artwork-search" type="search" data-filter="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search titles, characters, projects or tags...">
+                    </div>
 
-                <p data-i18n="emptyCategoryMessage">
-                    This collection is being prepared.
-                    New artworks will appear here.
-                </p>
+                    <div class="filter-field">
+                        <label for="filter-project" data-i18n="filterProject">Project</label>
+                        <select id="filter-project" data-filter="project"><option value="" data-i18n="allProjects">All projects</option></select>
+                    </div>
 
-            </div>
+                    <div class="filter-field">
+                        <label for="filter-character" data-i18n="filterCharacter">Character</label>
+                        <select id="filter-character" data-filter="character"><option value="" data-i18n="allCharacters">All characters</option></select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="filter-type" data-i18n="filterType">Artwork type</label>
+                        <select id="filter-type" data-filter="type"><option value="" data-i18n="allTypes">All types</option></select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="filter-tag" data-i18n="filterTag">Tag</label>
+                        <select id="filter-tag" data-filter="tag"><option value="" data-i18n="allTags">All tags</option></select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="filter-year" data-i18n="filterYear">Year</label>
+                        <select id="filter-year" data-filter="year"><option value="" data-i18n="allYears">All years</option></select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="filter-sort" data-i18n="sortLabel">Sort by</label>
+                        <select id="filter-sort" data-filter="sort">
+                            <option value="newest" data-i18n="sortNewest">Newest first</option>
+                            <option value="oldest" data-i18n="sortOldest">Oldest first</option>
+                            <option value="title" data-i18n="sortTitle">Title (A–Z)</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-actions">
+                        <button type="button" class="clear-filters" data-clear-filters data-i18n="clearFilters">Clear filters</button>
+                    </div>
+                </div>
+
+                <div class="explorer-status">
+                    <p class="results-count"><strong data-results-count>0</strong> <span data-i18n="resultsLabel">results</span></p>
+                    <p class="filter-help" data-i18n="filterHelp">Filter options will be generated automatically from the artwork information.</p>
+                </div>
+
+                <div class="artwork-grid" data-artwork-grid aria-live="polite"></div>
+
+                <div class="empty-collection explorer-empty" data-artwork-empty hidden>
+                    <div class="empty-icon">✦</div>
+                    <p data-empty-message data-i18n="noArtworksYet">The archive is being prepared. Artworks will appear here soon.</p>
+                </div>
+
+            </section>
 
         </section>
 
@@ -112,6 +163,8 @@
     <!-- SCRIPTS -->
 
     <script src="../js/language.js" defer></script>
+    <script src="../js/artworks-data.js" defer></script>
+    <script src="../js/gallery.js" defer></script>
 
 </body>
 
