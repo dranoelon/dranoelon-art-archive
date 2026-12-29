@@ -21,6 +21,11 @@
         return value ? [value] : [];
     };
 
+    const normalizeCategory = value => String(value ?? "")
+        .trim()
+        .toLocaleLowerCase()
+        .replace(/[\s_]+/g, "-");
+
     function currentLanguage() {
         return document.documentElement.lang === "es" ? "es" : "en";
     }
@@ -147,7 +152,7 @@
         }
 
         // Category
-        const categoryKey = categoryKeys[item.category];
+        const categoryKey = categoryKeys[normalizeCategory(item.category)];
 
         const categoryName = categoryKey
             ? (dict[categoryKey] || item.category)
