@@ -84,7 +84,7 @@
         if (!date) return "";
         const parts = String(date).split("-");
         if (parts.length !== 3) return String(date);
-        return currentLanguage() === "es" ? `${parts[2]}/${parts[1]}/${parts[0]}` : `${parts[1]}/${parts[2]}/${parts[0]}`;
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
     }
 
     function createMeta(label, value) {

@@ -2,25 +2,23 @@
    DRANOELON ART ARCHIVE — ARTWORK DATABASE
 
    Add one object for each artwork inside the array below.
-   Do not translate titles, descriptions, character names or tags.
-   Dates must use YYYY-MM-DD. Unknown dates may remain empty.
-   Each artwork opens its own artwork.html?id=... detail page.
-   Recommended fields: id, title, description, category, image,
-   originalDate, archivedDate, projects, characters, type and tags.
+   Dates are stored as YYYY-MM-DD and displayed as DD/MM/YYYY.
+   Keep image paths relative to the repository root.
 ===================================================== */
 
 window.DRANOELON_ARTWORKS = [
     {
         id: "captain-potato",
         title: "Captain Potato - The Last Fry",
-        description: "El héroe que protege las últimas patatas fritas del universo.",
+        description: "Un humilde héroe de origen desconocido que juró proteger las últimas patatas fritas del universo. Tras perder su nave en un accidente con una tostadora interdimensional, ahora busca al temible Imperio de la Mayonesa.",
         category: "other",
         image: "artworks/other/_o_by_dranoelon_dfmqas5.png",
-        originalDate: "2023-01-14",
+        originalDate: "2024-06-15",
         archivedDate: "2026-12-29",
         projects: ["Potato Galaxy"],
         characters: ["Captain Potato", "General Mayonnaise"],
         type: "Character Design",
-        tags: ["comedy", "space", "food", "superhero", "fries"]
+        tags: ["comedy", "space", "food", "superhero", "fries"],
+        archiveUrl: ""
     }
 ];

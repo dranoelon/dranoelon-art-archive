@@ -41,7 +41,8 @@ const translations = {
         backToArchive: "← Back to the archive", detailCategory: "Category",
         detailProject: "Project", detailCharacters: "Characters", detailType: "Type",
         detailCreated: "Created", detailArchived: "Archived", detailTags: "Tags",
-        previousArtwork: "← Previous artwork", nextArtwork: "Next artwork →", noDescription: "No description has been added."
+        previousArtwork: "← Previous artwork", nextArtwork: "Next artwork →", noDescription: "No description has been added.",
+        registrationTitle: "Registration and records", registrationDescription: "External documentation for this artwork.", internetArchiveLink: "View on Internet Archive"
     },
     es: {
         title: "Archivo Artístico Dranoelon", subtitle: "ARCHIVO ARTÍSTICO",
@@ -80,7 +81,8 @@ const translations = {
         backToArchive: "← Volver al archivo", detailCategory: "Categoría",
         detailProject: "Proyecto", detailCharacters: "Personajes", detailType: "Tipo",
         detailCreated: "Creación", detailArchived: "Archivado", detailTags: "Etiquetas",
-        previousArtwork: "← Obra anterior", nextArtwork: "Obra siguiente →", noDescription: "Todavía no se ha añadido una descripción."
+        previousArtwork: "← Obra anterior", nextArtwork: "Obra siguiente →", noDescription: "Todavía no se ha añadido una descripción.",
+        registrationTitle: "Registro y constancias", registrationDescription: "Documentación externa de esta obra.", internetArchiveLink: "Ver en Internet Archive"
     }
 };
 

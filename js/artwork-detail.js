@@ -29,9 +29,7 @@
         if (!value) return "";
         const parts = String(value).split("-");
         if (parts.length !== 3) return String(value);
-        return currentLanguage() === "es"
-            ? `${parts[2]}/${parts[1]}/${parts[0]}`
-            : `${parts[1]}/${parts[2]}/${parts[0]}`;
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
     }
 
     function addMeta(container, label, value) {
@@ -105,6 +103,15 @@
             tags.appendChild(span);
         });
         tags.hidden = tags.childElementCount === 0;
+
+        const registration = document.querySelector("[data-detail-registration]");
+        const archiveLink = document.querySelector("[data-detail-archive-link]");
+        const hasArchiveUrl = typeof item.archiveUrl === "string" && /^https?:\/\//i.test(item.archiveUrl);
+        if (registration && archiveLink) {
+            registration.hidden = !hasArchiveUrl;
+            if (hasArchiveUrl) archiveLink.href = item.archiveUrl;
+            else archiveLink.removeAttribute("href");
+        }
 
         const previous = document.querySelector("[data-detail-previous]");
         const next = document.querySelector("[data-detail-next]");
