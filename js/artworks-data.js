@@ -9,22 +9,30 @@
    originalDate, archivedDate, projects, characters, type and tags.
 ===================================================== */
 
+```javascript
 window.DRANOELON_ARTWORKS = [
 
-    /* EXAMPLE STRUCTURE — keep this commented until you add a real artwork:
     {
-        id: "redcore-design-01",
-        title: "RedCore (diseño OG)",
-        description: "Descripción de la obra.",
-        category: "designs",
-        image: "artworks/designs/redcore-design.png",
-        originalDate: "2026-12-21",
+        id: "captain-potato",
+        title: "Captain Potato - The Last Fry",
+        description: "Un humilde héroe de origen desconocido que juró proteger las últimas patatas fritas del universo. Tras perder su nave espacial en un accidente con una tostadora interdimensional, ahora busca venganza contra el malvado Imperio de la Mayonesa.",
+        category: "other",
+        image: "artworks/other/_o_by_dranoelon_dfmqas5",
+        originalDate: "2023-01-14",
         archivedDate: "2026-12-29",
-        projects: ["AFW"],
-        characters: ["RedCore"],
-        type: "Character design",
-        tags: ["hero", "fire", "red", "original character"]
-    },
-    */
+        projects: ["Potato Galaxy"],
+        characters: ["Captain Potato", "General Mayonnaise"],
+        type: "Character Design",
+        tags: [
+            "Captain Potato",
+            "Potato Galaxy",
+            "comedy",
+            "space",
+            "food",
+            "superhero",
+            "interdimensional",
+            "fries"
+        ]
+    }
 
 ];
