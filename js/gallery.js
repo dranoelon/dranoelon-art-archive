@@ -14,6 +14,7 @@
     };
 
     const normalize = value => String(value ?? "").trim().toLocaleLowerCase();
+    const normalizeCategory = value => normalize(value).replace(/[\s_]+/g, "-");
     const unique = values => [...new Set(values.filter(value => String(value ?? "").trim() !== ""))]
         .sort((a, b) => String(a).localeCompare(String(b), undefined, { sensitivity: "base" }));
 
@@ -66,7 +67,7 @@
     }
 
     function matches(item, filters) {
-        if (filters.category && item.category !== filters.category) return false;
+        if (filters.category && normalizeCategory(item.category) !== normalizeCategory(filters.category)) return false;
         if (filters.project && ![...(item.projects || []), item.project].filter(Boolean).some(value => normalize(value) === normalize(filters.project))) return false;
         if (filters.character && ![...(item.characters || []), item.character].filter(Boolean).some(value => normalize(value) === normalize(filters.character))) return false;
         if (filters.tag && !(item.tags || []).some(value => normalize(value) === normalize(filters.tag))) return false;
@@ -100,6 +101,26 @@
         return /\/categories\//.test(window.location.pathname) ? "../" : "";
     }
 
+    function getArtworkImageUrl(imagePath) {
+        if (!imagePath) return "";
+
+        if (/^https?:\/\//i.test(String(imagePath))) {
+            return String(imagePath);
+        }
+
+        const cleanPath = String(imagePath)
+            .replace(/\\/g, "/")
+            .replace(/^\/+/, "")
+            .replace(/^(\.\\/)+/, "")
+            .replace(/^\.{2}\//, "");
+
+        const baseUrl = /\/categories\//.test(window.location.pathname)
+            ? new URL("../", window.location.href)
+            : new URL("./", window.location.href);
+
+        return new URL(cleanPath, baseUrl).href;
+    }
+
     function createCard(item) {
         const dict = dictionary();
         const root = siteRoot();
@@ -117,7 +138,7 @@
         media.className = "artwork-card-media";
         if (item.image) {
             const img = document.createElement("img");
-            img.src = `${root}${String(item.image).replace(/^\.\//, "")}`;
+            img.src = getArtworkImageUrl(item.image);
             img.alt = item.title || "Artwork by Dranoelon";
             img.loading = "lazy";
             img.addEventListener("error", () => {
@@ -167,7 +188,7 @@
 
         const meta = document.createElement("div");
         meta.className = "artwork-metadata";
-        const categoryKey = categoryKeys[item.category];
+        const categoryKey = categoryKeys[normalizeCategory(item.category)];
         const categoryName = categoryKey ? (dict[categoryKey] || item.category) : (dict.uncategorized || "Uncategorized");
         [
             createMeta(dict.filterCategory || "Category", categoryName),
@@ -213,7 +234,9 @@
     function renderExplorer(root) {
         if (!root) return;
         const fixedCategory = root.dataset.category || "all";
-        const source = fixedCategory === "all" ? artworks : artworks.filter(item => item.category === fixedCategory);
+        const source = fixedCategory === "all"
+            ? artworks
+            : artworks.filter(item => normalizeCategory(item.category) === normalizeCategory(fixedCategory));
         buildDynamicOptions(root, source);
         const filters = getFilters(root);
         let results = source.filter(item => matches(item, filters));
@@ -242,7 +265,10 @@
     }
 
     function initializeExplorer(root) {
-        const source = (root.dataset.category || "all") === "all" ? artworks : artworks.filter(item => item.category === root.dataset.category);
+        const fixedCategory = root.dataset.category || "all";
+        const source = fixedCategory === "all"
+            ? artworks
+            : artworks.filter(item => normalizeCategory(item.category) === normalizeCategory(fixedCategory));
         buildDynamicOptions(root, source);
         root.querySelectorAll("[data-filter]").forEach(control => {
             control.addEventListener(control.tagName === "INPUT" ? "input" : "change", () => renderExplorer(root));
@@ -261,9 +287,41 @@
         document.querySelectorAll("[data-artwork-explorer]").forEach(renderExplorer);
     }
 
+    function initializeCategoryImages() {
+        const categoryCards = document.querySelectorAll(".category-card");
+        categoryCards.forEach(card => {
+            const media = card.querySelector(".category-image");
+            if (!media) return;
+            if (media.querySelector("img")) return;
+
+            const categoryClass = [...media.classList].find(className =>
+                className.endsWith("-image") && className !== "category-image"
+            );
+            if (!categoryClass) return;
+
+            const category = categoryClass
+                .replace(/-image$/, "")
+                .replace(/-characters$/, "-characters");
+
+            const item = artworks.find(artwork =>
+                normalizeCategory(artwork.category) === normalizeCategory(category)
+                && artwork.image
+            );
+
+            if (!item) return;
+
+            const img = document.createElement("img");
+            img.src = getArtworkImageUrl(item.image);
+            img.alt = item.title || "Artwork by Dranoelon";
+            img.loading = "lazy";
+            media.prepend(img);
+        });
+    }
+
     window.refreshArtworkGallery = refreshAll;
     document.addEventListener("dranoelon:languagechange", refreshAll);
     document.addEventListener("DOMContentLoaded", () => {
         document.querySelectorAll("[data-artwork-explorer]").forEach(initializeExplorer);
+        initializeCategoryImages();
     });
 })();

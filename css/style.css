@@ -230,6 +230,21 @@ main {
     );
 }
 
+.category-image img {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.category-image::before,
+.category-image::after {
+    z-index: 1;
+}
+
 .category-image::before {
     content: "";
     position: absolute;
