@@ -4,6 +4,9 @@
    Add one object for each artwork inside the array below.
    Do not translate titles, descriptions, character names or tags.
    Dates must use YYYY-MM-DD. Unknown dates may remain empty.
+   Each artwork opens its own artwork.html?id=... detail page.
+   Recommended fields: id, title, description, category, image,
+   originalDate, archivedDate, projects, characters, type and tags.
 ===================================================== */
 
 window.DRANOELON_ARTWORKS = [

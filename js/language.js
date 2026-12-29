@@ -35,7 +35,13 @@ const translations = {
         noArtworksYet: "The archive is being prepared. Artworks will appear here soon.",
         noFilterResults: "No artworks match these filters. Try changing or clearing your filters.",
         artworkProject: "Project", artworkCharacters: "Characters", artworkType: "Type", artworkYear: "Year",
-        originalDate: "Created", archivedDate: "Archived", uncategorized: "Uncategorized"
+        originalDate: "Created", archivedDate: "Archived", uncategorized: "Uncategorized",
+        openArtwork: "Open artwork", viewArtwork: "View artwork",
+        artworkDetails: "Artwork details", artworkNotFound: "This artwork could not be found.",
+        backToArchive: "← Back to the archive", detailCategory: "Category",
+        detailProject: "Project", detailCharacters: "Characters", detailType: "Type",
+        detailCreated: "Created", detailArchived: "Archived", detailTags: "Tags",
+        previousArtwork: "← Previous artwork", nextArtwork: "Next artwork →", noDescription: "No description has been added."
     },
     es: {
         title: "Archivo Artístico Dranoelon", subtitle: "ARCHIVO ARTÍSTICO",
@@ -68,7 +74,13 @@ const translations = {
         noArtworksYet: "El archivo está en preparación. Aquí aparecerán las obras próximamente.",
         noFilterResults: "Ninguna obra coincide con estos filtros. Prueba cambiarlos o limpiarlos.",
         artworkProject: "Proyecto", artworkCharacters: "Personajes", artworkType: "Tipo", artworkYear: "Año",
-        originalDate: "Creación", archivedDate: "Archivado", uncategorized: "Sin categoría"
+        originalDate: "Creación", archivedDate: "Archivado", uncategorized: "Sin categoría",
+        openArtwork: "Abrir obra", viewArtwork: "Ver obra",
+        artworkDetails: "Detalles de la obra", artworkNotFound: "No se pudo encontrar esta obra.",
+        backToArchive: "← Volver al archivo", detailCategory: "Categoría",
+        detailProject: "Proyecto", detailCharacters: "Personajes", detailType: "Tipo",
+        detailCreated: "Creación", detailArchived: "Archivado", detailTags: "Etiquetas",
+        previousArtwork: "← Obra anterior", nextArtwork: "Obra siguiente →", noDescription: "Todavía no se ha añadido una descripción."
     }
 };
 

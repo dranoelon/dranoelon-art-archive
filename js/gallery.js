@@ -103,6 +103,12 @@
         article.className = "artwork-card";
         article.dataset.artworkId = item.id || "";
 
+        const detailUrl = `artwork.html?id=${encodeURIComponent(item.id || "")}`;
+        const mainLink = document.createElement("a");
+        mainLink.className = "artwork-card-main-link";
+        mainLink.href = detailUrl;
+        mainLink.setAttribute("aria-label", `${dict.openArtwork || "Open artwork"}: ${item.title || "Untitled"}`);
+
         const media = document.createElement("div");
         media.className = "artwork-card-media";
         if (item.image) {
@@ -113,25 +119,46 @@
             img.addEventListener("error", () => {
                 img.remove();
                 media.classList.add("image-missing");
-                media.textContent = "✦";
+                media.querySelector(".artwork-hover-overlay")?.remove();
+                const fallback = document.createElement("span");
+                fallback.className = "artwork-image-fallback";
+                fallback.textContent = "✦";
+                media.prepend(fallback);
             }, { once: true });
             media.appendChild(img);
         } else {
             media.classList.add("image-missing");
-            media.textContent = "✦";
+            const fallback = document.createElement("span");
+            fallback.className = "artwork-image-fallback";
+            fallback.textContent = "✦";
+            media.appendChild(fallback);
         }
+
+        const overlay = document.createElement("span");
+        overlay.className = "artwork-hover-overlay";
+        const overlayTitle = document.createElement("span");
+        overlayTitle.className = "artwork-hover-title";
+        overlayTitle.textContent = item.title || "Untitled";
+        const overlayAction = document.createElement("span");
+        overlayAction.className = "artwork-hover-action";
+        overlayAction.textContent = dict.viewArtwork || "View artwork";
+        overlay.append(overlayTitle, overlayAction);
+        media.appendChild(overlay);
 
         const content = document.createElement("div");
         content.className = "artwork-card-content";
         const title = document.createElement("h3");
         title.textContent = item.title || "Untitled";
         content.appendChild(title);
+        mainLink.append(media, content);
 
+        const details = document.createElement("div");
+        details.className = "artwork-card-extra";
         if (item.description) {
             const description = document.createElement("p");
             description.className = "artwork-description";
             description.textContent = item.description;
-            content.appendChild(description);
+            details.appendChild(description);
         }
 
         const meta = document.createElement("div");
@@ -145,7 +172,7 @@
             createMeta(dict.artworkType || "Type", item.type),
             createMeta(dict.originalDate || "Created", formatDate(item.originalDate))
         ].filter(Boolean).forEach(element => meta.appendChild(element));
-        if (meta.childElementCount) content.appendChild(meta);
+        if (meta.childElementCount) details.appendChild(meta);
 
         if (Array.isArray(item.tags) && item.tags.length) {
             const tags = document.createElement("div");
@@ -162,10 +189,10 @@
                 });
                 tags.appendChild(button);
             });
-            content.appendChild(tags);
+            details.appendChild(tags);
         }
 
-        article.append(media, content);
+        article.append(mainLink, details);
         return article;
     }
 
