@@ -73,7 +73,7 @@
 
         const title = item.title || "Untitled";
         const image = document.querySelector("[data-detail-image]");
-        image.src = item.image || "";
+        image.src = item.image ? `${/\/categories\//.test(window.location.pathname) ? "../" : ""}${String(item.image).replace(/^\.\//, "")}` : "";
         image.alt = title;
         image.hidden = !item.image;
         image.onerror = () => { image.hidden = true; };
@@ -90,7 +90,6 @@
         addMeta(metadata, dict.detailCategory || "Category", categoryName);
         addMeta(metadata, dict.detailProject || "Project", item.projects || item.project);
         addMeta(metadata, dict.detailCharacters || "Characters", item.characters || item.character);
-        addMeta(metadata, dict.detailType || "Type", item.type);
         addMeta(metadata, dict.detailCreated || "Created", formatDate(item.originalDate));
         addMeta(metadata, dict.detailArchived || "Archived", formatDate(item.archivedDate));
 

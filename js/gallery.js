@@ -44,7 +44,6 @@
         const definitions = [
             ["project", item => item.projects || item.project, "allProjects"],
             ["character", item => item.characters || item.character, "allCharacters"],
-            ["type", item => item.type, "allTypes"],
             ["tag", item => item.tags, "allTags"],
             ["year", item => { const date = item.originalDate || item.archivedDate; return date ? String(date).slice(0, 4) : ""; }, "allYears"]
         ];
@@ -62,7 +61,7 @@
     }
 
     function textForSearch(item) {
-        return [item.title, item.description, item.category, item.type, item.projects, item.project, item.characters, item.character, item.tags]
+        return [item.title, item.description, item.category, item.projects, item.project, item.characters, item.character, item.tags]
             .flat(Infinity).join(" ").toLocaleLowerCase();
     }
 
@@ -70,7 +69,6 @@
         if (filters.category && item.category !== filters.category) return false;
         if (filters.project && ![...(item.projects || []), item.project].filter(Boolean).some(value => normalize(value) === normalize(filters.project))) return false;
         if (filters.character && ![...(item.characters || []), item.character].filter(Boolean).some(value => normalize(value) === normalize(filters.character))) return false;
-        if (filters.type && normalize(item.type) !== normalize(filters.type)) return false;
         if (filters.tag && !(item.tags || []).some(value => normalize(value) === normalize(filters.tag))) return false;
         if (filters.year) {
             const date = item.originalDate || item.archivedDate || "";
@@ -97,13 +95,19 @@
         return p;
     }
 
+    function siteRoot() {
+        // Category pages live one directory below the site root.
+        return /\/categories\//.test(window.location.pathname) ? "../" : "";
+    }
+
     function createCard(item) {
         const dict = dictionary();
+        const root = siteRoot();
         const article = document.createElement("article");
         article.className = "artwork-card";
         article.dataset.artworkId = item.id || "";
 
-        const detailUrl = `artwork.html?id=${encodeURIComponent(item.id || "")}`;
+        const detailUrl = `${root}artwork.html?id=${encodeURIComponent(item.id || "")}`;
         const mainLink = document.createElement("a");
         mainLink.className = "artwork-card-main-link";
         mainLink.href = detailUrl;
@@ -113,7 +117,7 @@
         media.className = "artwork-card-media";
         if (item.image) {
             const img = document.createElement("img");
-            img.src = item.image;
+            img.src = `${root}${String(item.image).replace(/^\.\//, "")}`;
             img.alt = item.title || "Artwork by Dranoelon";
             img.loading = "lazy";
             img.addEventListener("error", () => {
@@ -169,7 +173,6 @@
             createMeta(dict.filterCategory || "Category", categoryName),
             createMeta(dict.artworkProject || "Project", item.projects || item.project),
             createMeta(dict.artworkCharacters || "Characters", item.characters || item.character),
-            createMeta(dict.artworkType || "Type", item.type),
             createMeta(dict.originalDate || "Created", formatDate(item.originalDate))
         ].filter(Boolean).forEach(element => meta.appendChild(element));
         if (meta.childElementCount) details.appendChild(meta);
@@ -203,7 +206,7 @@
             search: read("search"),
             category: fixedCategory !== "all" ? fixedCategory : read("category"),
             project: read("project"), character: read("character"),
-            type: read("type"), tag: read("tag"), year: read("year"), sort: read("sort") || "newest"
+            tag: read("tag"), year: read("year"), sort: read("sort") || "newest"
         };
     }
 
