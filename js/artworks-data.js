@@ -9,7 +9,6 @@
    originalDate, archivedDate, projects, characters, type and tags.
 ===================================================== */
 
-```javascript
 window.DRANOELON_ARTWORKS = [
 
     {
