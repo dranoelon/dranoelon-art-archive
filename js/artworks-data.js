@@ -17,7 +17,6 @@ window.DRANOELON_ARTWORKS = [
         archivedDate: "2026-12-29",
         projects: ["Potato Galaxy"],
         characters: ["Captain Potato", "General Mayonnaise"],
-        type: "Character Design",
         tags: ["comedy", "space", "food", "superhero", "fries"],
         archiveUrl: ""
     }
