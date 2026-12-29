@@ -8,7 +8,7 @@
 
 window.DRANOELON_ARTWORKS = [
     {
-        id: "captain-potato",
+        id: "_o_by_dranoelon_dfmqas5.png",
         title: "Captain Potato - The Last Fry",
         description: "Un humilde héroe de origen desconocido que juró proteger las últimas patatas fritas del universo. Tras perder su nave en un accidente con una tostadora interdimensional, ahora busca al temible Imperio de la Mayonesa.",
         category: "other",
