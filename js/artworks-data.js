@@ -10,11 +10,10 @@
 ===================================================== */
 
 window.DRANOELON_ARTWORKS = [
-
     {
         id: "captain-potato",
         title: "Captain Potato - The Last Fry",
-        description: "Un humilde héroe de origen desconocido que juró proteger las últimas patatas fritas del universo. Tras perder su nave espacial en un accidente con una tostadora interdimensional, ahora busca venganza contra el malvado Imperio de la Mayonesa.",
+        description: "El héroe que protege las últimas patatas fritas del universo.",
         category: "other",
         image: "artworks/other/_o_by_dranoelon_dfmqas5.png",
         originalDate: "2023-01-14",
@@ -22,16 +21,6 @@ window.DRANOELON_ARTWORKS = [
         projects: ["Potato Galaxy"],
         characters: ["Captain Potato", "General Mayonnaise"],
         type: "Character Design",
-        tags: [
-            "Captain Potato",
-            "Potato Galaxy",
-            "comedy",
-            "space",
-            "food",
-            "superhero",
-            "interdimensional",
-            "fries"
-        ]
+        tags: ["comedy", "space", "food", "superhero", "fries"]
     }
-
 ];
