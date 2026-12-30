@@ -111,7 +111,7 @@
         const cleanPath = String(imagePath)
             .replace(/\\/g, "/")
             .replace(/^\/+/, "")
-            .replace(/^(\.\/)+/, "")
+            .replace(/^(\.\\/)+/, "")
             .replace(/^\.{2}\//, "");
 
         const baseUrl = /\/categories\//.test(window.location.pathname)
