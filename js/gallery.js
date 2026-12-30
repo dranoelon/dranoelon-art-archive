@@ -289,24 +289,33 @@
 
     function initializeCategoryImages() {
         const categoryCards = document.querySelectorAll(".category-card");
+
         categoryCards.forEach(card => {
             const media = card.querySelector(".category-image");
             if (!media) return;
-            if (media.querySelector("img")) return;
+
+            // Remove any manually assigned image so every cover follows the database.
+            media.querySelectorAll("img[data-dynamic-category-cover]").forEach(img => img.remove());
 
             const categoryClass = [...media.classList].find(className =>
                 className.endsWith("-image") && className !== "category-image"
             );
             if (!categoryClass) return;
 
-            const category = categoryClass
-                .replace(/-image$/, "")
-                .replace(/-characters$/, "-characters");
+            const category = categoryClass.replace(/-image$/, "");
 
-            const item = artworks.find(artwork =>
-                normalizeCategory(artwork.category) === normalizeCategory(category)
-                && artwork.image
-            );
+            // The most recently created artwork becomes this category's cover.
+            // archivedDate is only a fallback when originalDate is unavailable.
+            const item = artworks
+                .filter(artwork =>
+                    normalizeCategory(artwork.category) === normalizeCategory(category)
+                    && artwork.image
+                )
+                .sort((a, b) => {
+                    const dateA = String(a.originalDate || a.archivedDate || "0000-00-00");
+                    const dateB = String(b.originalDate || b.archivedDate || "0000-00-00");
+                    return dateB.localeCompare(dateA);
+                })[0];
 
             if (!item) return;
 
@@ -314,6 +323,7 @@
             img.src = getArtworkImageUrl(item.image);
             img.alt = item.title || "Artwork by Dranoelon";
             img.loading = "lazy";
+            img.dataset.dynamicCategoryCover = "true";
             media.prepend(img);
         });
     }
