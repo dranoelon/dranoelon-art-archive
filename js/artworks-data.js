@@ -6,7 +6,7 @@
    Keep image paths relative to the repository root.
 ===================================================== */
 
-window.DRANOELON_ARTWORKS = window.DRANOELON_ARTWORKS = [
+window.DRANOELON_ARTWORKS = window.DRANOELON_ARTWORKS = window.DRANOELON_ARTWORKS = [
     {
         "id": "_o_by_dranoelon_dfmqas5.png",
         "title": "Captain Potato - The Last Fry",
@@ -39,8 +39,13 @@ window.DRANOELON_ARTWORKS = window.DRANOELON_ARTWORKS = [
         "image": "artworks/other/redcore_final_design_by_dranoelon_djem49s-7bcb1256.png",
         "originalDate": "2026-12-21",
         "archivedDate": "2026-12-21",
-        "projects": [],
-        "characters": [],
+        "projects": [
+            "AFW"
+        ],
+        "characters": [
+            "Amelia",
+            "RedCore"
+        ],
         "tags": [
             "heroe",
             "fuego",
@@ -49,4 +54,4 @@ window.DRANOELON_ARTWORKS = window.DRANOELON_ARTWORKS = [
         ],
         "archiveUrl": "https://dranoelon.github.io/dranoelon-art-archive/artwork.html?id=7bcb1256-63c7-46cc-8786-5aec0836ad15"
     }
-];;
+];;;
